@@ -1,0 +1,34 @@
+# File    : requirements.txt
+# Author  : Hadi Sarhangi Fard
+# Version : 3.7   .   2026-11-24   (DeepTome Translator)
+# Purpose : the Python packages of DeepTome Translator
+#           (voices, speech recognition and sound capture - piper-tts, edge-tts, faster-whisper, soundcard - are
+#            installed by Setup or from Settings -> Components with one click)
+#
+# DeepTome Translator – install once with:
+#     python -m pip install -r requirements.txt
+# (use the same "python" that you start book_translator.py with)
+
+# ---- core: PDF reading / typesetting, fonts, Word output
+pymupdf>=1.24.3
+fonttools>=4.50
+python-docx>=1.1          # Word (.docx) output
+pyphen                    # German hyphenation
+pillow>=10                # pictures of the Help, icons of Quick translate, logo of About
+
+# ---- local open-source translation engine (after the first download everything runs offline)
+ctranslate2>=4.0
+transformers>=5.23        # 4.0: Granite-Docling (pictures and scans) needs 5.23 or newer; the model converter works with it
+sentencepiece>=0.2
+onnxruntime>=1.17        # Mozilla Bergamot, the default fast engine (subtitles, DTome Player, Live)
+numpy
+protobuf
+huggingface_hub
+accelerate
+torch                     # only used once, to convert the model to a fast 8-bit format
+
+# ---- 4.0: VincaNet (background repair of scanned pages, comes with DeepTome in the folder "vincanet")
+rapidocr[rtl]>=3.10       # 4.0 (Dec 11): the ONLY OCR (PP-OCR models in assets/rapidocr_models); Tesseract is removed
+opencv-python-headless>=4.8
+scipy>=1.10
+numba>=0.59

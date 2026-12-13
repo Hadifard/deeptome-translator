@@ -1,7 +1,7 @@
 <!--
   File    : README.md
   Author  : Hadi Sarhangi Fard
-  Date    : 2026-11-20   (DeepTome Translator 3.4)
+  Version : 4.0   .   2026-12-04   (DeepTome Translator)
   Purpose : Project page - product guide, engineering report of the NLP pipeline, challenges solved and open problems.
 -->
 
@@ -12,10 +12,9 @@
 <h2 align="center">Layout-preserving neural machine translation for scientific PDFs and books</h2>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-3.4-1BF576?style=for-the-badge" alt="version 3.4">
+  <img src="https://img.shields.io/badge/version-4.0-1BF576?style=for-the-badge" alt="version 4.0">
   <img src="https://img.shields.io/badge/NLP-Neural%20Machine%20Translation-3D98FF?style=for-the-badge" alt="NMT">
   <img src="https://img.shields.io/badge/model-MADLAD--400%203B%20·%20int8-063360?style=for-the-badge" alt="MADLAD-400">
-  <img src="https://img.shields.io/badge/runs-100%25%20offline-0F172A?style=for-the-badge" alt="offline">
 </p>
 <p align="center">
   <img src="https://img.shields.io/badge/languages-EN%20·%20FA%20·%20DE%20·%20FR%20·%20ES%20(20%20directions)-8B5CF6?style=flat-square" alt="languages">
@@ -47,12 +46,54 @@ A scientific PDF isn't just text. It has columns, displayed equations, inline ma
 |---|---|
 | **Problem** | Machine translation of layout-rich technical documents without destroying the layout, the mathematics or the terminology. |
 | **Approach** | Document understanding (PyMuPDF) → term & maths protection with placeholders → sentence-level NMT (MADLAD-400 3B, CTranslate2 int8) with automatic hallucination control → bidirectional re-typesetting into the original page. |
-| **Languages** | English · Persian · German · French · Spanish, every direction (20 pairs). Origin language detected automatically. |
-| **Engines** | Built-in MADLAD-400 3B / NLLB-200 (offline) · Ollama (Gemma, Qwen … offline) · any OpenAI-compatible API. One pipeline for all of them. |
+| **Languages** | 24 origin and 23 target languages (English, Persian, Arabic, Chinese, Japanese, Korean and the European languages), every direction. Origin language detected automatically. |
+| **Engines** | Built-in MADLAD-400 3B / NLLB-200 (offline) · Mozilla Bergamot fast engine (offline) · Ollama (Gemma, Qwen … offline) · any OpenAI-compatible API. One pipeline for all of them. |
 | **Privacy** | The built-in engine runs on the user's CPU: no account, no key, no upload. |
 | **Robustness** | Parts of 2 pages, a SHA-1 sentence cache with atomic writes, resume after a crash or power cut, a 700-page limit, 20-page output files on slow PCs. |
 | **Product** | Windows desktop app: PDF books **and subtitle files**, live workload chart, technical-terms review, a live page editor, Quick translate with voices and microphone, **Live translation** of films and calls, a components manager, illustrated help in 5 languages, one-file setup. |
-| **Code** | One Python module, ≈ 13 800 lines, plus a WPF/PowerShell installer. Every measurement in this README was produced on the author's 4-core laptop. |
+| **Code** | One Python module, ≈ 15 000 lines, plus a WPF/PowerShell installer. Every measurement in this README was produced on the author's 4-core laptop. |
+
+### What is new in 4.0
+
+| | |
+|---|---|
+| **Chinese, Japanese, Korean** | As origin and as target: an embedded CJK font, line breaking between characters (no spaces), Korean words kept whole, kinsoku, sentence ends at 。！？, OCR of scans in these languages; vertical Japanese (tategaki) as an option. |
+| **Live Studio in the main window** | A tab beside *Options*: the original page large, every word lit up and replaced in place by its translation; *Translate with Inline edit ability* sits in the Studio, on by default. |
+| **Editor** | *Add text* with a Word-like floating bar (font, size and colour taken from the words nearby, formatting per word), *Shapes* (line, rectangle, diamond, ellipse, Shift constraints, line width and colour), Ctrl+X / C / V / A / Z / Y, resize cursors, Word-style icons, much faster. |
+| **Engines** | Mozilla Bergamot is the default fast engine (6–15 × faster subtitles, Live and QuickTome); parts from the cache show the animation and the editor too. |
+| **3.9** | OCR of pictures and scans in their own layout, word-by-word Live, DTome Player fixes, the Tour, trial and licence. |
+
+### What is new in 3.8
+
+| | |
+|---|---|
+| **Standard menus and toolbar** | A Windows menu bar *File · Tools · DTome Player · Live Translate · Help* with keyboard shortcuts, and a toolbar of 32-pixel icons with their names (Open, Translate, Edit · QuickTome, DTome Player, Live Translate · Glossary, Settings, Help). |
+| **DTome Player** | Every video format with the original subtitle and its simultaneous translation into any language, always on time – the sound is read ahead of the picture. Its own menu with recent movies and the seconds prepared ahead. |
+| **Live Translate** | Its own menu: live subtitles of the sound of the computer (news on websites, interviews, calls) or of the microphone. |
+| **Edit after finishing** | Every finished translation opens again in the review editor, page by page; double-click a word to type on the page. |
+| **Downloads that behave** | Settings → Components: progress bar with percent, size, speed and time left; Cancel deletes the download; the download goes on when the window is closed; no internet or a full disk is reported before it starts. |
+| **Professional Setup** | System Check → License → Options (Express / Custom, your native language) → Install with a slideshow of the features, step and percent → Finish; Update / Repair, Modify and Remove for an installed copy. |
+
+### What is new in 3.7
+
+| | |
+|---|---|
+| **Starts like a product** | An 8-second intro video with sound in a borderless window; one running copy with an icon beside the clock – closing a window only hides it, the engines stay loaded, so DeepTome and QuickTome open and translate at once; a big loading animation while the engines load for the first time. |
+| **QuickTome** | The new name of Quick translate, with its own icon (desktop, Start menu, tray) that opens it directly. |
+| **20 + 1 languages** | Arabic, Italian, Portuguese, Russian, Turkish, Dutch, Ukrainian, Swedish, Norwegian, Danish, Finnish, Polish, Greek, Czech, Romanian (+ Hungarian as origin) besides the five old ones; bilingual names; frequent languages pinned at the top. |
+| **Live subtitles** | Language of the speech detected by itself; rows swappable; earlier sentences in a larger window; translation follows the spoken words; *accurate* switch; opacity only for the background; saved as real SRT cues, one file per session. |
+| **Setup and uninstall** | Setup asks for each icon and for the start with Windows; a complete uninstaller asks whether to keep the models and settings. |
+
+### What is new in 3.6
+
+| | |
+|---|---|
+| **Illustrated Help** | A real manual inside the program: 31 topics in 5 chapters (getting started, setting up, working with DeepTome, reference, problems and answers) in **English and Persian**, a picture of every window with numbered frames that match the numbered steps, an example in every topic, and a **search box** ([§ 6.5](#65-help-about-and-history)). |
+| **About · Contact me · Update** | Three tabs under the program logo; *Update* asks GitHub for the newest version and installs it. |
+| **Subtitles 12× faster** | About **4 minutes for a 1000-cue film** on a 4-core CPU (measured: 200 cues in 51 s) with the fast engine NLLB-200 600M; every cue keeps its place and its number of lines ([C-24](#c-24-an-hour-for-a-subtitle-file)). |
+| **Live subtitles** | Still, centred sentences; short sentences (*OK*, *Yes*) on their own; sounds as *[music]*; hide the original or the translation; change the target language in the strip. |
+| **Icons and tooltips** | Sharp line icons drawn in code, grey when off and coloured when on (the pin stands up when on); every control names itself when the mouse rests on it. |
+| **Fixes and housekeeping** | No more apparent hang before a job ([C-23](#c-23-the-hang-before-the-start)); the Quick window resizes from every edge; calmer speech; small leftovers deleted on exit, big redundant downloads only after asking. |
 
 ### What is new in 3.5
 
@@ -312,16 +353,16 @@ With *Translate with review* the job stops after each part and shows the pages *
 
 ### 6.3 Quick translate and Live translation
 
-| Quick translate (no title bar, any size) | Live translation strips (always on top) |
+| Quick translate (no title bar, any size; every edge resizes it) | Live subtitles (always on top) and their buttons |
 |---|---|
-| <img src="docs/images/app/quick_v35.png" width="100%"> | <img src="docs/images/app/live_strips.png" width="100%"> |
+| <img src="assets/help/quick.png" width="100%"> | <img src="assets/help/live.png" width="100%"><br><img src="assets/help/live_controls.png" width="45%"> |
 
-* A small window **without a title bar**: drag its top strip, resize it from the corner down to 340 × 200 px; in a narrow window the two boxes go one above the other.
+* A small window **without a title bar**: drag its top strip; **every edge and corner** resizes it (down to 340 × 200 px, and always back up again – the status line is packed first so it can never be pushed out); in a narrow window the two boxes go one above the other. All icons are line drawings made in code (`draw_icon`, drawn at 4× and smoothed down): grey when off, coloured when on.
 * Type, paste or **speak** (🎤, offline Whisper, no time limit) up to 5 000 characters; the translation follows 0.6 s after you stop. Persian is typed correctly (native RichEdit box).
 * The offline model **starts loading the moment the window opens**, so it is usually ready when you have finished typing; the window says how long it took.
 * 📝 saves every finished translation (original + translation, with the time) to `Documents\DeepTome\Quick translations\Quick_translations_<date>.txt`; a translation counts as finished when the text has stayed the same for 4 s, so half-typed sentences are not saved.
-* 🔊 reads aloud with the voice chosen in Settings; ■ stops; *slow* reads at 0.75×.
-* **🎬 Live** turns the window into two strips on top of every window. The upper strip shows the words that are being heard (from the sound of the computer or the microphone), the lower one their translation, sentence by sentence. When a line is longer than the strip the newest words stay in view: English slides out to the left, Persian to the right. **Σ summary** removes fillers, repeated words and side remarks before translating; **💾** writes a daily transcript with a framed header per session (date, start time, languages, sound source) and a time stamp per sentence. ⤢ goes back to the normal window to change the languages.
+* 🔊 reads aloud with the voice chosen in Settings at 0.85× of the engine's speed (*slow*: 0.6×); the speaker icon stays coloured while it speaks; ■ stops.
+* **Live** turns the window into two strips on top of every window: the sentence that is heard above (grey italics while it is still being spoken), its translation below – **still and centred, one sentence at a time** (up to two lines). A pause of 0.4 s ends a sentence and 0.25 s of speech is enough, so *OK*, *Yes* and *Perfect* appear as sentences of their own; a segment with several sentences is split at its full stops. Whisper is run with `suppress_tokens=[]`, so it can report sounds; *[Music]*, *(applause)*, *♪* become *[music]* / *[موسیقی]* in italics and are not sent to the engine. Each row can be hidden (eye), the target language changed in the strip (globe), and the fast engine and the fast speech model (*base*) are used when they are installed. **Σ summary** removes fillers, repeated words and side remarks before translating; **💾** writes a daily transcript with a framed header per session (date, start time, languages, sound source) and a time stamp per sentence. ⤢ goes back to the normal window to change the languages.
 
 ### 6.4 Glossary and *My instructions*
 
@@ -335,15 +376,22 @@ With *Translate with review* the job stops after each part and shows the pages *
   `translate backbone as ستون فقرات` · `LiDAR را ترجمه نکن` · `Object-specific distance estimation = تخمین فاصله مختص به یک شیء خاص` · `translate image`.
   The newest instruction about a word wins. With LLM engines the whole text goes into the system prompt, so free instructions such as *use a formal tone* work too.
 
-### 6.5 Help, History, About
+### 6.5 Help, About and History
 
-| Illustrated quick guide (English) | The same guide in Persian | German |
+| The Help: chapters, numbered pictures, examples | The same page in Persian | Search (“voices install”) |
 |---|---|---|
-| <img src="docs/images/app/help_en.png" width="100%"> | <img src="docs/images/app/help_fa.png" width="100%"> | <img src="docs/images/app/help_de.png" width="100%"> |
+| <img src="docs/images/app/help_v36_en.png" width="100%"> | <img src="docs/images/app/help_v36_fa.png" width="100%"> | <img src="docs/images/app/help_v36_search.png" width="100%"> |
 
-| Full reference | History | About |
+* **31 topics in 5 chapters**: *Getting started* (what DeepTome does, installation, a first translation), *Setting up* (each section of the main window, Settings, voices, speech recognition, saving settings), *Working with DeepTome* (running a job, technical terms, the review editor, subtitles, Quick translate, dictation, Live subtitles, Glossary, My instructions, History, output files), *Reference* (every icon, keys, folders, updating, cleanup, system information) and *Problems and answers*.
+* **Pictures**: `installer/make_help_images.py` opens every window of the real program, photographs it and draws numbered frames from the widgets' own geometry, so the numbers in the picture match the numbered steps in the text; close-ups (2–3×) are made for small icons. Re-running it after a change of the interface renews all 30 pictures.
+* **Search** across both languages (Arabic and Persian letter forms are folded, zero-width joiners ignored); the results are ranked by title, keywords and frequency, and the words are highlighted on English pages.
+* English pages are a Tk text view with tags; Persian pages are typeset by the PDF engine (`render_help_html`), which handles right-to-left paragraphs correctly.
+
+| About | Contact me (the only place with the author's name) | Update from GitHub |
 |---|---|---|
-| <img src="docs/images/app/help_reference.png" width="100%"> | <img src="docs/images/app/history.png" width="100%"> | <img src="docs/images/app/about.png" width="100%"> |
+| <img src="assets/help/about.png" width="100%"> | <img src="assets/help/about_contact.png" width="100%"> | <img src="assets/help/about_update.png" width="100%"> |
+
+**Update** reads the newest release of `Hadifard/deeptome-translator` (a Setup program is downloaded and started) or, when the main branch is newer, the program files themselves (`book_translator.py`, `requirements.txt`, `assets/`): the old files are kept in the app data folder and the packages are checked with pip. A source folder with the installer or git is never overwritten.
 
 ### 6.6 Subtitle files
 
@@ -355,7 +403,8 @@ Choose a subtitle file instead of a PDF. The output switches to a subtitle file 
 
 * `subtitle_slots` finds the text of every cue: whole lines after a timing line (SRT, WebVTT, SBV), or the text field of an ASS / SSA `Dialogue:` line (after the 9th comma, `\N` = line break), or the text after `{start}{end}` (MicroDVD, `|` = line break). Every other line is written back unchanged.
 * A cue's leading and trailing tags (`<i>…</i>`, `{\an8}`, `<v Anna>`) are kept around the translation; other tags travel as placeholders; inline bold / italic of single words is dropped so that the line is always translated.
-* **Sentences across cues**: up to three cues without a full stop are translated as one sentence and the translation is shared out again by the length of the original cues. **Two speakers** (`- Who are you?` / `- I'm your brother!`) are translated line by line with their dashes. Lines without letters (`♪ ♪`) stay.
+* **Every cue stays in its place**: the lines of one cue are translated together (so that the sentence is understood) and wrapped back into **as many lines as the cue had**; cues are never merged or shortened. **Two speakers** (`- Who are you?` / `- I'm your brother!`) are translated line by line with their dashes. Lines without letters (`♪ ♪`) stay.
+* **Speed**: the fast engine (NLLB-200 600M, switch *Fast engine*), cues sorted by length into batches of 96, greedy search, and the careful retry ladder only for the few outputs that look wrong (empty, garbled or unchanged) – 200 dialogue cues in 51 s.
 * The translation is wrapped into as many lines as the original cue had. Persian lines get a right-to-left mark at both ends so that players put the punctuation on the correct side. Line ends (CRLF / LF) are kept; the file is written as UTF-8 (with BOM for players on Windows).
 
 ### 6.7 Settings: components, voices, speech, system
@@ -372,8 +421,6 @@ Choose a subtitle file instead of a PDF. The output switches to a subtitle file 
 ### 6.8 Languages that are not supported yet
 
 `detect_other_language` recognises Arabic, Urdu, Russian, Greek, Hebrew, Hindi, Thai, Korean, Japanese, Chinese, Armenian, Georgian (by script) and Italian, Portuguese, Dutch, Turkish, Polish, Swedish, Indonesian, Czech (by their most frequent words). Such a file is refused with a message; *wrong?* overrides a wrong guess.
-
-The quick guide has 7 illustrated steps in **English, Persian, German, French and Spanish**. The drawings are generated by code (`draw_guide_picture`). Persian text is rendered through the PDF engine (`render_rtl_text`), because Tk can't lay out right-to-left paragraphs correctly.
 
 ---
 
@@ -921,6 +968,15 @@ With transformers 5, `save_pretrained` writes only `tokenizer.json`. After a nor
 #### C-22. Live preview without losing exactness
 A page editor that waits for *Save* is hard to use, but typesetting a part takes seconds. *Solution:* two layers. (1) The window shows a move **at once** by cutting the moved region out of the rendered page picture (`PhotoImage.copy -from`) and drawing it at the new place over a white patch. (2) After the change, the whole state of the window (edits, frames, spaces) is sent as one JSON object. The job compares it with the state it rendered last; if it differs, it restores the `pristine` snapshot of every paragraph (box, size, styles, a deep copy of its pieces) and applies the state from the start. Repeated or overlapping updates can therefore never add up, and only one update is in flight at a time (a newer change waits and is sent when the page has arrived).
 
+#### C-23. The hang before the start
+*Symptom (reported by the author):* after a long first job that had to be cancelled, the next file could not even be recognised – the program seemed to hang. *Cause:* "Review terms before start" collected the technical terms of **all** selected pages in a thread of the window process, may download term lists over the network, and could not be cancelled (Cancel only stopped jobs). On a large book this took minutes, and meanwhile the language detection of the next file used PyMuPDF from a second thread – PyMuPDF is not thread-safe. *Fix:* the scan reads an evenly spread sample of at most 80 pages, checks a cancel event between steps, **Cancel works during the scan**, a late result is ignored, and a process-wide `FITZ_LOCK` lets the threads of the window take turns with PyMuPDF.
+
+#### C-24. An hour for a subtitle file
+*Symptom:* translating a film's subtitles took about an hour. *Measurement on the same 4-core CPU (300 subtitle-style lines):* MADLAD-400 3B 7.3 tokens/s (≈ 30 min per 1000 cues), NLLB-200 1.3B 15.8 tokens/s (≈ 15 min), **NLLB-200 600M 35.9 tokens/s (≈ 5.5 min)**; more threads, larger batches or 2 × 2 thread layouts did not help (CPU-bound at about 35 tokens/s). Two more costs came from the pipeline: every cue went through the full sentence splitter and retry ladder, and cues were grouped into sentences. *Fix:* fast engine, length-sorted batches of 96 cues, greedy decoding, retry ladder only for doubtful outputs, one unit per cue. Result: **200 dialogue cues in 51 s** (≈ 4.3 min per 1000), times and line counts unchanged. The NLLB tokenizer is now read with sentencepiece too (no `transformers` import).
+
+#### C-25. Right-to-left details in the live strips
+Two small bugs found while testing the live strips. (1) A Persian sound label inside a right-to-left embedding (`RLE … PDF`) was drawn as `]موسیقی[`: GDI did not mirror the brackets. Drawn as a left-to-right run, the neutral brackets take the outer direction and appear correctly as `[موسیقی]`. (2) A tiny mark stayed beside the text after the grey italic preview was replaced: slanted glyphs reach outside their bounding box, so Tk's damage region missed a sliver. A full-size background rectangle is now drawn first, which makes every update repaint the whole strip.
+
 ---
 
 ## 24. Open problems and limitations
@@ -960,7 +1016,8 @@ DeepTome-Translator/
 ├── requirements.txt            Python packages
 ├── assets/                     logo, icon (all sizes), header images
 ├── installer/
-│   ├── build_setup.py          builds DeepTome_Setup.exe (IExpress), icons, the GitHub folder
+│   ├── build_setup.py          builds DeepTome_Setup.exe (IExpress), icons, LICENSE and CHANGELOG.md
+│   ├── make_help_images.py     the numbered pictures of the illustrated Help (assets/help)
 │   ├── install.ps1             WPF setup: profiles, sizes, resumable downloads, shortcuts
 │   ├── uninstall.ps1
 │   └── docs/                   README / LICENSE / third-party notices / changelog for the installed app
